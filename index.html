@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title id="page-title">FullReporter | L'info en temps réel, l'investigation en profondeur</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        'brand-dark': '#070A12',
+                        'brand-panel': '#121826',
+                        'brand-primary': '#2563EB',
+                        'brand-accent': '#DC2626',
+                        'whatsapp': '#25D366',
+                        'facebook': '#1877F2',
+                        'light-bg': '#F8FAFC',
+                        'light-panel': '#FFFFFF',
+                    },
+                    animation: {
+                        'marquee': 'marquee 25s linear infinite',
+                        'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'slide-in-right': 'slideInRight 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'fade-out': 'fadeOut 0.3s ease-in forwards',
+                        'float': 'float 4s ease-in-out infinite',
+                        'glow': 'glow 3s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(100%)' },
+                            '100%': { transform: 'translateX(-100%)' }
+                        },
+                        slideInRight: {
+                            '0%': { transform: 'translateX(100%)', opacity: '0' },
+                            '100%': { transform: 'translateX(0)', opacity: '1' }
+                        },
+                        fadeOut: {
+                            '0%': { opacity: '1' },
+                            '100%': { opacity: '0', display: 'none' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-8px)' }
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 15px rgba(37,99,235,0.2)' },
+                            '100%': { boxShadow: '0 0 30px rgba(37,99,235,0.5)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .dark body { background-color: #070A12; color: #F1F5F9; }
+        html:not(.dark) body { background-color: #F8FAFC; color: #0F172A; }
+
+        .dark .glass-panel {
+            background: rgba(18, 24, 38, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5);
+        }
+        html:not(.dark) .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.08);
+        }
+
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(135deg, #3B82F6 0%, #8B5CF6 50%, #EC4899 100%);
+        }
+        
+        .dark .text-gradient {
+            background-image: linear-gradient(135deg, #60A5FA 0%, #A78BFA 50%, #F472B6 100%);
+        }
+
+        .breaking-pulse {
+            animation: pulse-red 2s infinite;
+        }
+
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(220, 38, 38, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        input[type=range].custom-range {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range].custom-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 14px;
+            width: 14px;
+            border-radius: 50%;
+            background: #2563EB;
+            cursor: pointer;
+            margin-top: -5px;
+            box-shadow: 0 0 10px rgba(37, 99, 235, 0.8);
+            transition: transform 0.2s;
+        }
+        input[type=range].custom-range::-webkit-slider-thumb:hover {
+            transform: scale(1.25);
+        }
+        input[type=range].custom-range::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 2px;
+        }
+        
+        #toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            pointer-events: none;
+        }
+        
+        .text-size-sm { font-size: 0.875rem !important; }
+        .text-size-base { font-size: 1rem !important; }
+        .text-size-lg { font-size: 1.125rem !important; }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden selection:bg-brand-primary selection:text-white transition-colors duration-400">
+
+    <div id="toast-container"></div>
+
+    <!-- Top Bar: Ticker, Weather & Forex -->
+    <div class="bg-gray-950 dark:bg-brand-panel border-b border-gray-800 text-xs py-2 px-4 flex flex-col md:flex-row justify-between items-center z-50 relative gap-2 text-white shadow-sm">
+        <div class="flex items-center space-x-3 w-full md:w-1/2 overflow-hidden">
+            <span data-i18n="breaking_badge" class="bg-brand-accent text-white font-bold px-2 py-0.5 rounded uppercase tracking-wider text-[10px] breaking-pulse shrink-0">Flash</span>
+            <div class="whitespace-nowrap overflow-hidden w-full relative h-4">
+                <p class="absolute inline-block animate-marquee" id="news-ticker">
+                    🚨 Uvira : Signature d'un nouvel accord transfrontalier... | 🌍 Climat : Hausse du niveau du lac Tanganyika... | 📈 RDC : Le taux de change se stabilise...
+                </p>
+            </div>
+        </div>
+        
+        <div class="flex items-center space-x-4 shrink-0 overflow-x-auto no-scrollbar w-full md:w-auto pb-1 md:pb-0">
+            <div class="flex items-center gap-2 bg-white/5 dark:bg-black/30 px-2.5 py-1 rounded-md border border-white/10" id="weather-widget">
+                <i class="ph-fill ph-cloud-sun text-yellow-400 text-sm animate-pulse"></i>
+                <span class="font-medium">Goma: <span id="temp-goma">24°C</span></span>
+                <span class="text-gray-500 mx-1">|</span>
+                <span class="font-medium">Bukavu: <span id="temp-bukavu">22°C</span></span>
+            </div>
+            <div class="flex items-center gap-2 bg-white/5 dark:bg-black/30 px-2.5 py-1 rounded-md border border-white/10 text-emerald-400">
+                <i class="ph-bold ph-currency-dollar text-sm"></i>
+                <span class="font-mono font-medium">1 USD = <span id="forex-rate">2850</span> CDF</span>
+            </div>
+        </div>
+    </div>
+
+    <nav class="glass-panel sticky top-0 z-40 w-full transition-all duration-300" id="main-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <div class="flex items-center">
+                    <a href="#" class="flex-shrink-0 flex items-center gap-2 group">
+                        <div class="w-10 h-10 bg-gradient-to-tr from-brand-primary via-blue-500 to-indigo-600 rounded-xl flex items-center justify-center text-white font-heading font-bold text-xl shadow-lg shadow-blue-500/30 group-hover:scale-105 transition-transform">FR</div>
+                        <span class="font-heading font-bold text-2xl tracking-wide dark:text-white text-gray-900">Full<span class="text-brand-primary">Reporter</span></span>
+                    </a>
+                </div>
+                
+                <div class="hidden lg:flex items-center space-x-7">
+                    <a href="#hero" data-i18n="nav_headline" class="dark:text-white text-gray-900 hover:text-brand-primary font-medium transition-colors relative after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-0.5 after:bg-brand-primary hover:after:w-full after:transition-all">À la une</a>
+                    <a href="#en-continu" data-i18n="nav_continuous" class="dark:text-gray-300 text-gray-600 hover:text-brand-primary font-medium transition-colors">En continu</a>
+                    <a href="#webtv" data-i18n="nav_webtv" class="dark:text-gray-300 text-gray-600 hover:text-brand-primary font-medium transition-colors">Web TV</a>
+                    <a href="#citizen-section" data-i18n="nav_citizen" class="dark:text-gray-300 text-gray-600 hover:text-brand-primary font-medium transition-colors">Témoin Citoyen</a>
+                    <a href="#fact-check" data-i18n="nav_factcheck" class="dark:text-gray-300 text-gray-600 hover:text-brand-primary font-medium transition-colors">Vérification IA</a>
+                    <a href="#carte-crises" data-i18n="nav_radar" class="dark:text-gray-300 text-gray-600 hover:text-brand-primary font-medium transition-colors">Carte Radar</a>
+                </div>
+
+                <div class="flex items-center space-x-2 md:space-x-3">
+                    <!-- Language Selector Dropdown -->
+                    <div class="relative">
+                        <select id="language-select" onchange="App.i18n.setLanguage(this.value)" class="bg-gray-100 dark:bg-gray-800 dark:text-white text-gray-800 text-xs font-bold py-2.5 px-3 rounded-xl border border-gray-300 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-brand-primary cursor-pointer shadow-sm">
+                            <option value="fr">🇫🇷 Français</option>
+                            <option value="en">🇬🇧 English</option>
+                            <option value="ln">🇨🇩 Lingala</option>
+                            <option value="sw">🇹🇿 Kiswahili</option>
+                            <option value="lu">🇨🇩 Tshiluba</option>
+                            <option value="kg">🇨🇩 Kikongo</option>
+                        </select>
+                    </div>
+
+                    <button onclick="App.ui.togglePanel('bookmarks-panel')" class="relative p-2.5 rounded-xl dark:bg-gray-800/50 bg-gray-100 dark:text-gray-200 text-gray-700 hover:text-brand-primary transition-all group" title="Mes Favoris">
+                        <i class="ph-fill ph-bookmark-simple text-xl group-hover:scale-110 transition-transform"></i>
+                        <span id="bookmark-badge" class="absolute -top-1 -right-1 bg-brand-accent text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center hidden shadow-md">0</span>
+                    </button>
+                    <button onclick="App.ui.togglePanel('settings-panel')" class="p-2.5 rounded-xl dark:bg-gray-800/50 bg-gray-100 dark:text-gray-200 text-gray-700 hover:text-brand-primary transition-all group" title="Préférences">
+                        <i class="ph-fill ph-sliders-horizontal text-xl group-hover:rotate-45 transition-transform"></i>
+                    </button>
+                    <button type="button" onclick="App.ui.toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl dark:bg-gray-800/50 bg-gray-100 dark:text-gray-200 text-gray-700 hover:text-brand-primary">
+                        <i class="ph ph-list text-2xl" id="mobile-menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="hidden lg:hidden dark:bg-brand-panel bg-white border-t dark:border-gray-800 border-gray-200 overflow-hidden transition-all duration-300 max-h-0" id="mobile-menu">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#hero" onclick="App.ui.toggleMobileMenu()" data-i18n="nav_headline" class="block px-3 py-3 rounded-xl text-base font-medium dark:text-white text-gray-900 dark:hover:bg-gray-800 hover:bg-gray-100">À la une</a>
+                <a href="#en-continu" onclick="App.ui.toggleMobileMenu()" data-i18n="nav_continuous" class="block px-3 py-3 rounded-xl text-base font-medium dark:text-gray-300 text-gray-600 dark:hover:text-white hover:text-brand-primary dark:hover:bg-gray-800 hover:bg-gray-100">En continu</a>
+                <a href="#webtv" onclick="App.ui.toggleMobileMenu()" data-i18n="nav_webtv" class="block px-3 py-3 rounded-xl text-base font-medium dark:text-gray-300 text-gray-600 dark:hover:text-white hover:text-brand-primary dark:hover:bg-gray-800 hover:bg-gray-100">Web TV</a>
+                <a href="#citizen-section" onclick="App.ui.toggleMobileMenu()" data-i18n="nav_citizen" class="block px-3 py-3 rounded-xl text-base font-medium dark:text-gray-300 text-gray-600 dark:hover:text-white hover:text-brand-primary dark:hover:bg-gray-800 hover:bg-gray-100">Témoin Citoyen</a>
+                <a href="#fact-check" onclick="App.ui.toggleMobileMenu()" data-i18n="nav_factcheck" class="block px-3 py-3 rounded-xl text-base font-medium dark:text-gray-300 text-gray-600 dark:hover:text-white hover:text-brand-primary dark:hover:bg-gray-800 hover:bg-gray-100">Vérification IA</a>
+                <a href="#carte-crises" onclick="App.ui.toggleMobileMenu()" data-i18n="nav_radar" class="block px-3 py-3 rounded-xl text-base font-medium dark:text-gray-300 text-gray-600 dark:hover:text-white hover:text-brand-primary dark:hover:bg-gray-800 hover:bg-gray-100">Carte Radar</a>
+            </div>
+        </div>
+    </nav>
+
+    <div id="settings-panel" class="fixed inset-y-0 right-0 w-80 dark:bg-brand-panel bg-white shadow-2xl z-[60] transform translate-x-full transition-transform duration-300 border-l dark:border-gray-800 border-gray-200 flex flex-col pointer-events-auto">
+        <div class="p-5 border-b dark:border-gray-800 border-gray-200 flex justify-between items-center">
+            <h3 class="font-heading font-bold text-xl dark:text-white text-gray-900 flex items-center gap-2">
+                <i class="ph-fill ph-gear text-brand-primary"></i> <span data-i18n="settings_title">Paramètres</span>
+            </h3>
+            <button onclick="App.ui.togglePanel('settings-panel')" class="text-gray-400 hover:text-red-500 p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                <i class="ph-bold ph-x text-xl"></i>
+            </button>
+        </div>
+        <div class="p-6 flex-1 overflow-y-auto space-y-8">
+            <div>
+                <h4 data-i18n="theme_label" class="text-xs font-bold uppercase tracking-wider dark:text-gray-400 text-gray-500 mb-3">Thème visuel</h4>
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="App.theme.set('light')" id="btn-theme-light" class="border dark:border-gray-700 border-gray-300 rounded-xl p-3 flex flex-col items-center gap-2 hover:border-brand-primary transition-all dark:text-gray-300 text-gray-700 shadow-sm">
+                        <i class="ph-fill ph-sun text-2xl text-amber-500"></i> <span data-i18n="theme_light">Clair</span>
+                    </button>
+                    <button onclick="App.theme.set('dark')" id="btn-theme-dark" class="border border-brand-primary bg-brand-primary/10 rounded-xl p-3 flex flex-col items-center gap-2 transition-all dark:text-white text-gray-900 shadow-sm">
+                        <i class="ph-fill ph-moon text-2xl text-blue-400"></i> <span data-i18n="theme_dark">Sombre</span>
+                    </button>
+                </div>
+            </div>
+            <div>
+                <h4 data-i18n="font_label" class="text-xs font-bold uppercase tracking-wider dark:text-gray-400 text-gray-500 mb-3">Taille de lecture</h4>
+                <div class="flex items-center justify-between bg-gray-100 dark:bg-gray-800/80 rounded-xl p-1.5 border dark:border-gray-700 border-gray-200">
+                    <button onclick="App.theme.setFontSize('sm')" class="flex-1 py-2 rounded-lg hover:bg-white dark:hover:bg-gray-700 text-xs font-bold dark:text-white text-gray-900 transition-all">A-</button>
+                    <button onclick="App.theme.setFontSize('base')" class="flex-1 py-2 rounded-lg hover:bg-white dark:hover:bg-gray-700 text-sm font-bold dark:text-white text-gray-900 bg-white dark:bg-gray-700 shadow-sm transition-all" id="btn-font-base">A</button>
+                    <button onclick="App.theme.setFontSize('lg')" class="flex-1 py-2 rounded-lg hover:bg-white dark:hover:bg-gray-700 text-base font-bold dark:text-white text-gray-900 transition-all">A+</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="bookmarks-panel" class="fixed inset-y-0 right-0 w-full sm:w-96 dark:bg-brand-panel bg-white shadow-2xl z-[60] transform translate-x-full transition-transform duration-300 border-l dark:border-gray-800 border-gray-200 flex flex-col pointer-events-auto">
+        <div class="p-5 border-b dark:border-gray-800 border-gray-200 flex justify-between items-center bg-gradient-to-r from-brand-primary to-blue-700 text-white">
+            <h3 class="font-heading font-bold text-xl flex items-center gap-2">
+                <i class="ph-fill ph-bookmarks"></i> <span data-i18n="bookmarks_title">Lecture plus tard</span>
+            </h3>
+            <button onclick="App.ui.togglePanel('bookmarks-panel')" class="text-white hover:text-gray-200 p-1.5 rounded-lg hover:bg-white/10 transition-colors">
+                <i class="ph-bold ph-x text-xl"></i>
+            </button>
+        </div>
+        <div class="p-5 flex-1 overflow-y-auto" id="bookmarks-list">
+            <div class="flex flex-col items-center justify-center h-full text-center text-gray-400 opacity-60">
+                <i class="ph-duotone ph-bookmark-simple text-6xl mb-3"></i>
+                <p data-i18n="bookmarks_empty">Aucun article sauvegardé pour le moment.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="panel-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[55] hidden opacity-0 transition-opacity duration-300" onclick="App.ui.closeAllPanels()"></div>
+
+    <header id="hero" class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 dynamic-text">
+        <div class="relative rounded-3xl overflow-hidden h-[68vh] min-h-[520px] flex items-end shadow-2xl group cursor-pointer border dark:border-gray-800 border-gray-200" onclick="App.news.openArticle('hero-article')">
+            <img src="https://images.unsplash.com/photo-1542385151-efd9000785a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="Lac Kivu" class="absolute inset-0 w-full h-full object-cover transition-transform duration-[12s] group-hover:scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/75 to-transparent"></div>
+            
+            <div class="relative z-10 p-6 md:p-12 w-full max-w-4xl transform transition-transform duration-500 group-hover:-translate-y-2">
+                <div class="flex flex-wrap items-center gap-3 mb-4">
+                    <span data-i18n="hero_tag" class="bg-brand-accent text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg shadow-red-500/30">Grand Reportage</span>
+                    <div class="flex items-center gap-1 text-gray-300 text-xs bg-black/40 px-2.5 py-1 rounded-full backdrop-blur-md">
+                        <i class="ph-fill ph-clock"></i> <span data-i18n="hero_time">Il y a 2 heures</span>
+                    </div>
+                    <div class="flex items-center gap-1 bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 text-xs font-bold px-3 py-1 rounded-full backdrop-blur-md">
+                        <i class="ph-fill ph-shield-check"></i> <span data-i18n="hero_trust">Certifié IA: 98%</span>
+                    </div>
+                </div>
+                <h1 data-i18n="hero_title" class="font-heading text-3xl md:text-5xl lg:text-6xl font-bold leading-tight mb-4 text-white drop-shadow-xl">
+                    Sous la surface du Lac Kivu : Le boom gazier face aux risques sismiques
+                </h1>
+                <p data-i18n="hero_desc" class="text-gray-200 text-base md:text-lg mb-6 hidden md:block max-w-3xl leading-relaxed drop-shadow-md">
+                    Une enquête exclusive de 6 mois entre Goma et Bukavu révèle les enjeux colossaux, les défis sécuritaires et l'impact environnemental de l'exploitation du gaz méthane.
+                </p>
+
+                <!-- NEW INNOVATIVE FEATURE: Audio Article Podcast Bar -->
+                <div class="bg-black/60 backdrop-blur-md border border-white/10 rounded-2xl p-3.5 mb-6 flex items-center gap-4 max-w-xl" onclick="event.stopPropagation()">
+                    <button onclick="App.audio.togglePlayPodcast()" id="btn-podcast-play" class="w-11 h-11 bg-brand-primary hover:bg-blue-600 rounded-xl flex items-center justify-center text-white text-xl shadow-lg transition-transform active:scale-95 shrink-0">
+                        <i class="ph-fill ph-play ml-0.5" id="podcast-icon"></i>
+                    </button>
+                    <div class="flex-1">
+                        <div class="flex justify-between text-xs text-gray-300 mb-1">
+                            <span class="font-bold text-white flex items-center gap-1.5"><i class="ph-fill ph-headphones text-brand-primary"></i> <span data-i18n="podcast_label">Écouter cet article en audio (Podcast)</span></span>
+                            <span id="podcast-timer" class="font-mono">03:45</span>
+                        </div>
+                        <input type="range" class="custom-range" value="0" id="podcast-progress" oninput="App.audio.seekPodcast(this.value)">
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-4" onclick="event.stopPropagation()">
+                    <button onclick="App.news.openArticle('hero-article')" data-i18n="read_btn" class="bg-brand-primary hover:bg-blue-700 text-white px-7 py-3.5 rounded-2xl font-bold transition-all shadow-[0_0_20px_rgba(37,99,235,0.4)] hover:shadow-[0_0_30px_rgba(37,99,235,0.7)] flex items-center gap-2 transform active:scale-95">
+                        <i class="ph-bold ph-book-open text-xl"></i> Lire l'enquête complète
+                    </button>
+                    <button onclick="App.bookmarks.toggle('hero-article', this)" class="glass-panel text-white p-3.5 rounded-2xl font-bold transition-all hover:bg-white/20 group/btn shadow-md" title="Sauvegarder">
+                        <i class="ph-bold ph-bookmark-simple text-xl group-hover/btn:text-brand-primary"></i>
+                    </button>
+                    <button onclick="App.utils.share('https://fullreporter.cd/lac-kivu-gaz')" class="glass-panel text-white p-3.5 rounded-2xl font-bold transition-all hover:bg-white/20 shadow-md" title="Partager">
+                        <i class="ph-bold ph-share-network text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-24 dynamic-text">
+
+        <section id="en-continu" class="scroll-mt-24">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-8 border-b dark:border-gray-800 border-gray-200 pb-4 gap-4">
+                <div>
+                    <h2 class="font-heading text-3xl font-bold dark:text-white text-gray-900 flex items-center gap-3">
+                        <span class="w-3.5 h-3.5 rounded-full bg-brand-accent breaking-pulse"></span>
+                        <span data-i18n="section_continuous">En Continu</span>
+                    </h2>
+                    <p data-i18n="section_continuous_desc" class="dark:text-gray-400 text-gray-600 mt-1">L'actualité filtrée selon vos intérêts en temps réel.</p>
+                </div>
+                
+                <div class="flex gap-2 overflow-x-auto w-full md:w-auto no-scrollbar pb-2 md:pb-0" id="news-filters">
+                    <button onclick="App.news.filter('all')" data-filter="all" class="filter-btn active whitespace-nowrap px-4 py-2 rounded-xl text-sm font-bold bg-brand-primary text-white shadow-lg shadow-blue-500/20 transition-all" data-i18n="filter_all">Tout</button>
+                    <button onclick="App.news.filter('economie')" data-filter="economie" class="filter-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-bold dark:bg-gray-800 bg-gray-100 dark:text-gray-300 text-gray-700 hover:bg-gray-200 dark:hover:bg-gray-700 transition-all" data-i18n="filter_eco">Économie</button>
+                    <button onclick="App.news.filter('societe')" data-filter="societe" class="filter-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-bold dark:bg-gray-800 bg-gray-100 dark:text-gray-300 text-gray-700 hover:bg-gray-200 dark:hover:bg-gray-700 transition-all" data-i18n="filter_soc">Société</button>
+                    <button onclick="App.news.filter('securite')" data-filter="securite" class="filter-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-bold dark:bg-gray-800 bg-gray-100 dark:text-gray-300 text-gray-700 hover:bg-gray-200 dark:hover:bg-gray-700 transition-all text-red-500" data-i18n="filter_sec">Sécurité</button>
+                    <button onclick="App.news.filter('citoyen')" data-filter="citoyen" class="filter-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-bold dark:bg-gray-800 bg-gray-100 dark:text-gray-300 text-gray-700 hover:bg-gray-200 dark:hover:bg-gray-700 transition-all text-emerald-400" data-i18n="filter_citizen">Témoignages</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 transition-opacity duration-300" id="news-grid">
+                <!-- Populated dynamically -->
+            </div>
+            
+            <div class="mt-12 text-center">
+                <button id="btn-load-more" onclick="App.news.loadMore()" class="py-3.5 px-8 dark:bg-brand-panel bg-white border dark:border-gray-700 border-gray-300 rounded-2xl dark:text-white text-gray-900 font-bold hover:bg-gray-50 dark:hover:bg-gray-800/80 transition-all shadow-md flex items-center gap-2.5 mx-auto transform active:scale-95">
+                    <i class="ph-bold ph-spinner animate-spin hidden text-lg" id="load-spinner"></i>
+                    <span data-i18n="load_more">Charger plus d'articles</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- NEW INNOVATIVE FEATURE: Citizen Reporter Section (Témoignage Citoyen Participatif) -->
+        <section id="citizen-section" class="scroll-mt-24">
+            <div class="glass-panel rounded-3xl p-6 md:p-12 relative overflow-hidden bg-gradient-to-tr from-blue-950/50 via-brand-panel to-emerald-950/30 border border-brand-primary/20 shadow-2xl">
+                <div class="absolute top-0 right-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <div class="max-w-3xl mx-auto text-center mb-10">
+                    <span class="bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-bold px-3.5 py-1.5 rounded-full uppercase tracking-wider inline-flex items-center gap-2 mb-4 shadow-sm">
+                        <i class="ph-fill ph-chats-circle text-base"></i> <span data-i18n="citizen_badge">Journalisme Citoyen Participatif</span>
+                    </span>
+                    <h2 data-i18n="citizen_title" class="font-heading text-3xl md:text-4xl font-bold dark:text-white text-gray-900 mb-3">Vous êtes témoin d'un événement au Kivu ?</h2>
+                    <p data-i18n="citizen_subtitle" class="dark:text-gray-300 text-gray-600 text-sm md:text-base leading-relaxed">
+                        Envoyez votre information vérifiée directement à notre rédaction. Notre système la vérifie et la publie instantanément sur le radar participatif.
+                    </p>
+                </div>
+
+                <form id="citizen-form" onsubmit="App.citizen.submitReport(event)" class="max-w-2xl mx-auto space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label data-i18n="citizen_name" class="block text-xs font-bold uppercase text-gray-400 mb-2">Votre Nom ou Anonyme</label>
+                            <input type="text" id="citizen-name" required placeholder="Ex: Jean-Luc K." class="w-full bg-white dark:bg-gray-900/90 border dark:border-gray-700 border-gray-300 rounded-xl p-3 text-sm dark:text-white text-gray-900 focus:ring-2 focus:ring-brand-primary outline-none">
+                        </div>
+                        <div>
+                            <label data-i18n="citizen_location" class="block text-xs font-bold uppercase text-gray-400 mb-2">Lieu / Ville / Quartier</label>
+                            <input type="text" id="citizen-loc" required placeholder="Ex: Goma, Rond-point Signers" class="w-full bg-white dark:bg-gray-900/90 border dark:border-gray-700 border-gray-300 rounded-xl p-3 text-sm dark:text-white text-gray-900 focus:ring-2 focus:ring-brand-primary outline-none">
+                        </div>
+                    </div>
+                    <div>
+                        <label data-i18n="citizen_content" class="block text-xs font-bold uppercase text-gray-400 mb-2">Rapport / Description de l'événement</label>
+                        <textarea id="citizen-text" rows="3" required placeholder="Décrivez les faits en quelques lignes..." class="w-full bg-white dark:bg-gray-900/90 border dark:border-gray-700 border-gray-300 rounded-xl p-3 text-sm dark:text-white text-gray-900 focus:ring-2 focus:ring-brand-primary outline-none resize-none"></textarea>
+                    </div>
+                    <button type="submit" data-i18n="citizen_btn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-emerald-600/30 transition-all flex items-center justify-center gap-2 transform active:scale-95">
+                        <i class="ph-bold ph-paper-plane-right text-lg"></i> Publier l'alerte citoyenne en direct
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <section id="webtv" class="dark:bg-brand-panel bg-gray-900 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-16 text-white shadow-2xl relative overflow-hidden rounded-3xl border border-gray-800">
+            <div class="absolute top-0 right-1/4 w-96 h-96 bg-brand-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto relative z-10">
+                <div class="flex justify-between items-center mb-8">
+                    <div>
+                        <h2 class="font-heading text-3xl font-bold flex items-center gap-2">
+                            <i class="ph-fill ph-play-circle text-brand-accent animate-pulse"></i> FullReporter Web TV
+                        </h2>
+                        <p data-i18n="webtv_subtitle" class="text-gray-400 text-sm mt-1">Nos reportages exclusifs, documentaires et directs vidéo.</p>
+                    </div>
+                    <span data-i18n="webtv_live" class="bg-red-500/20 text-red-400 border border-red-500/40 text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-2 shadow-inner">
+                        <span class="w-2.5 h-2.5 bg-red-500 rounded-full animate-ping"></span> EN DIRECT
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-2 bg-black rounded-2xl overflow-hidden relative group border border-gray-800 shadow-2xl flex flex-col justify-center" id="video-container">
+                        <div class="relative w-full aspect-video bg-black cursor-pointer" onclick="App.video.togglePlay()">
+                            <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=1200&q=80" id="video-poster" alt="Video cover" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 group-hover:scale-105">
+                            
+                            <div id="big-play-btn" class="absolute inset-0 flex items-center justify-center transition-transform duration-300">
+                                <div class="w-20 h-20 bg-brand-primary/90 rounded-full flex items-center justify-center text-white shadow-[0_0_35px_rgba(37,99,235,0.8)] backdrop-blur-md group-hover:scale-110 transition-transform">
+                                    <i class="ph-fill ph-play text-4xl ml-1"></i>
+                                </div>
+                            </div>
+
+                            <div id="video-playing-overlay" class="absolute top-4 right-4 hidden">
+                                <div class="flex items-end gap-1 h-5 bg-black/60 px-3 py-1 rounded-full backdrop-blur-md">
+                                    <span data-i18n="video_playing" class="text-xs text-red-400 font-bold uppercase tracking-wider">Lecture</span>
+                                    <div class="w-1 bg-red-500 h-4 animate-[pulse_1s_ease-in-out_infinite]"></div>
+                                    <div class="w-1 bg-red-500 h-3 animate-[pulse_1.2s_ease-in-out_infinite]"></div>
+                                    <div class="w-1 bg-red-500 h-2 animate-[pulse_0.8s_ease-in-out_infinite]"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="video-info" class="absolute top-0 left-0 w-full p-6 bg-gradient-to-b from-black/85 via-black/40 to-transparent pointer-events-none transition-opacity duration-300">
+                            <span data-i18n="video_badge" class="bg-brand-primary text-white text-[10px] font-bold px-2.5 py-1 rounded-md uppercase mb-2 inline-block shadow-sm">Documentaire</span>
+                            <h3 class="text-xl md:text-2xl font-bold text-white drop-shadow-md" id="current-video-title">Les sentinelles du parc de Kahuzi-Biega</h3>
+                        </div>
+
+                        <div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/95 via-black/70 to-transparent p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col gap-3" id="video-controls">
+                            <div class="w-full flex items-center gap-3">
+                                <span class="text-xs font-mono text-gray-300" id="time-current">00:00</span>
+                                <input type="range" class="custom-range flex-1" value="0" id="video-progress" oninput="App.video.seek(this.value)">
+                                <span class="text-xs font-mono text-gray-300" id="time-total">45:20</span>
+                            </div>
+                            
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center gap-5">
+                                    <button onclick="App.video.togglePlay()" class="text-white hover:text-brand-primary transition-colors focus:outline-none" id="btn-play-pause">
+                                        <i class="ph-fill ph-play text-2xl"></i>
+                                    </button>
+                                    <button onclick="App.video.restart()" class="text-gray-300 hover:text-white transition-colors focus:outline-none" title="Recommencer">
+                                        <i class="ph-bold ph-skip-back text-xl"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-950/60 rounded-2xl p-4 border border-gray-800 flex flex-col gap-3 h-full max-h-[400px] lg:max-h-full overflow-y-auto no-scrollbar shadow-inner">
+                        <h4 data-i18n="video_follow" class="text-gray-400 text-xs font-bold uppercase tracking-wider mb-2 sticky top-0 bg-gray-950/90 py-2.5 px-2 backdrop-blur-md z-10 border-b border-gray-800">À suivre</h4>
+                        <div id="playlist-container" class="space-y-3"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="fact-check" class="scroll-mt-24">
+            <div class="dark:bg-brand-panel bg-white shadow-2xl rounded-3xl p-1 relative overflow-hidden border dark:border-gray-800 border-gray-200">
+                <div class="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 rounded-full bg-brand-primary/15 blur-3xl pointer-events-none"></div>
+                <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-brand-accent/10 blur-3xl pointer-events-none"></div>
+                
+                <div class="rounded-[22px] p-6 md:p-12 relative z-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                        <div>
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-primary/10 border border-brand-primary/30 text-brand-primary mb-6 shadow-sm">
+                                <i class="ph-fill ph-sparkle animate-pulse"></i>
+                                <span data-i18n="ai_badge" class="text-xs font-bold uppercase tracking-wider">Outil Anti-Intox Certifié</span>
+                            </div>
+                            <h2 class="font-heading text-3xl md:text-5xl font-bold mb-4 dark:text-white text-gray-900">Le <span class="text-gradient">Trust Score</span> IA</h2>
+                            <p data-i18n="ai_desc" class="dark:text-gray-400 text-gray-600 mb-8 text-base md:text-lg leading-relaxed">
+                                Une rumeur circule sur les réseaux ou WhatsApp ? Collez le texte ci-dessous. Notre intelligence artificielle analyse et croise instantanément les sources locales.
+                            </p>
+                            
+                            <div class="space-y-4">
+                                <textarea id="ai-input" rows="4" class="w-full dark:bg-gray-900/90 bg-gray-50 border dark:border-gray-700 border-gray-300 rounded-2xl p-4 dark:text-white text-gray-900 focus:ring-2 focus:ring-brand-primary focus:border-transparent outline-none resize-none placeholder-gray-400 shadow-inner text-sm transition-all" placeholder="Ex: On raconte que la frontière de la Ruzizi 1 est fermée..."></textarea>
+                                <button id="btn-verify" onclick="App.ai.verify()" class="w-full bg-gradient-to-r from-brand-primary via-blue-600 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white font-bold py-4 rounded-2xl shadow-[0_0_20px_rgba(37,99,235,0.35)] transition-all flex justify-center items-center gap-2.5 transform active:scale-95">
+                                    <i class="ph-bold ph-shield-check text-xl"></i> <span data-i18n="ai_btn">Lancer l'analyse sémantique IA</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="dark:bg-black/50 bg-gray-50 rounded-2xl p-8 flex flex-col items-center justify-center min-h-[380px] border dark:border-gray-800 border-gray-200 shadow-inner relative" id="ai-result-container">
+                            <div id="ai-idle" class="text-center text-gray-400">
+                                <div class="relative w-20 h-20 mx-auto mb-4 flex items-center justify-center">
+                                    <div class="absolute inset-0 bg-brand-primary/10 rounded-full animate-ping"></div>
+                                    <i class="ph-duotone ph-robot text-6xl text-brand-primary relative z-10"></i>
+                                    <span class="absolute top-0 right-0 w-4 h-4 bg-emerald-500 rounded-full border-2 border-white dark:border-gray-900 z-20"></span>
+                                </div>
+                                <p data-i18n="ai_waiting" class="font-bold text-lg dark:text-gray-200 text-gray-800">En attente de données</p>
+                                <p data-i18n="ai_waiting_sub" class="text-sm mt-1 text-gray-400">Collez un texte pour obtenir un diagnostic instantané.</p>
+                            </div>
+
+                            <div id="ai-loading" class="hidden text-center w-full">
+                                <div class="flex justify-center mb-6">
+                                    <div class="flex gap-2">
+                                        <div class="w-3.5 h-16 bg-brand-primary rounded-full animate-[pulse_1s_ease-in-out_infinite]"></div>
+                                        <div class="w-3.5 h-16 bg-brand-primary rounded-full animate-[pulse_1s_ease-in-out_0.2s_infinite]"></div>
+                                        <div class="w-3.5 h-16 bg-brand-primary rounded-full animate-[pulse_1s_ease-in-out_0.4s_infinite]"></div>
+                                    </div>
+                                </div>
+                                <p data-i18n="ai_analyzing" class="text-brand-primary font-bold text-lg">Croisement des sources de terrain...</p>
+                            </div>
+
+                            <div id="ai-result" class="hidden w-full flex flex-col items-center animate-fade-in">
+                                <div class="relative w-36 h-36 mb-6">
+                                    <svg class="w-full h-full transform -rotate-90">
+                                        <circle cx="72" cy="72" r="62" fill="transparent" stroke="currentColor" stroke-width="10" class="text-gray-200 dark:text-gray-800" />
+                                        <circle id="trust-circle" cx="72" cy="72" r="62" fill="transparent" stroke="#10B981" stroke-width="10" stroke-dasharray="390" stroke-dashoffset="390" stroke-linecap="round" class="transition-all duration-1500 ease-out" />
+                                    </svg>
+                                    <div class="absolute inset-0 flex items-center justify-center flex-col">
+                                        <span class="font-heading text-3xl font-bold dark:text-white text-gray-900" id="trust-text">0%</span>
+                                    </div>
+                                </div>
+                                <div class="text-center w-full">
+                                    <h3 class="font-heading text-xl font-bold mb-3" id="trust-title">Résultat</h3>
+                                    <div class="dark:bg-gray-900 bg-white p-4.5 rounded-2xl border dark:border-gray-700/80 border-gray-200 w-full text-left shadow-sm relative">
+                                        <p class="text-xs md:text-sm dark:text-gray-300 text-gray-700 relative z-10 leading-relaxed" id="trust-explanation">L'analyse apparaîtra ici.</p>
+                                    </div>
+                                    <button onclick="App.ai.reset()" data-i18n="ai_another" class="mt-4 text-xs font-bold text-gray-400 hover:text-brand-primary transition-colors flex items-center gap-1.5 mx-auto">
+                                        <i class="ph-bold ph-arrow-counter-clockwise"></i> Analyser un autre texte
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="carte-crises" class="scroll-mt-24">
+            <div class="flex justify-between items-end mb-6">
+                <div>
+                    <h2 class="font-heading text-3xl font-bold dark:text-white text-gray-900 flex items-center gap-2">
+                        <i class="ph-fill ph-map-pin-line text-brand-primary animate-bounce"></i> <span data-i18n="radar_title">Radar Info: Kivu & Région</span>
+                    </h2>
+                    <p data-i18n="radar_subtitle" class="dark:text-gray-400 text-gray-600 mt-1">Survolez et cliquez sur les points chauds pour consulter les rapports géo-localisés en direct.</p>
+                </div>
+            </div>
+
+            <div class="relative w-full h-[420px] md:h-[520px] bg-gradient-to-br from-blue-50/80 to-indigo-50/40 dark:from-gray-950 dark:to-brand-panel rounded-3xl overflow-hidden border dark:border-gray-800 border-gray-200 shadow-2xl group">
+                <div class="absolute inset-0 opacity-20 dark:opacity-30" style="background-image: radial-gradient(#3B82F6 1.5px, transparent 1.5px); background-size: 24px 24px;"></div>
+                
+                <div class="absolute top-[22%] left-[60%] map-point cursor-pointer group/point z-20" onclick="App.map.showInfo('goma')">
+                    <div class="relative flex items-center justify-center">
+                        <span class="absolute w-10 h-10 bg-brand-accent rounded-full animate-ping opacity-75"></span>
+                        <div class="relative w-4 h-4 bg-brand-accent rounded-full border-2 border-white shadow-lg transform group-hover/point:scale-125 transition-transform"></div>
+                        <span class="absolute top-7 font-bold dark:text-white text-gray-900 bg-white/90 dark:bg-black/90 px-2.5 py-1 rounded-lg text-xs backdrop-blur-md shadow-md">Goma</span>
+                    </div>
+                </div>
+
+                <div class="absolute top-[62%] left-[42%] map-point cursor-pointer group/point z-20" onclick="App.map.showInfo('bukavu')">
+                    <div class="relative flex items-center justify-center">
+                        <span class="absolute w-8 h-8 bg-brand-primary rounded-full animate-ping opacity-75"></span>
+                        <div class="relative w-4 h-4 bg-brand-primary rounded-full border-2 border-white shadow-lg transform group-hover/point:scale-125 transition-transform"></div>
+                        <span class="absolute top-7 font-bold dark:text-white text-gray-900 bg-white/90 dark:bg-black/90 px-2.5 py-1 rounded-lg text-xs backdrop-blur-md shadow-md">Bukavu</span>
+                    </div>
+                </div>
+
+                <div class="absolute top-[12%] left-[72%] map-point cursor-pointer group/point z-20" onclick="App.map.showInfo('beni')">
+                    <div class="relative flex items-center justify-center">
+                        <span class="absolute w-8 h-8 bg-amber-500 rounded-full animate-ping opacity-75"></span>
+                        <div class="relative w-4 h-4 bg-amber-500 rounded-full border-2 border-white shadow-lg transform group-hover/point:scale-125 transition-transform"></div>
+                        <span class="absolute top-7 font-bold dark:text-white text-gray-900 bg-white/90 dark:bg-black/90 px-2.5 py-1 rounded-lg text-xs backdrop-blur-md shadow-md">Beni</span>
+                    </div>
+                </div>
+
+                <div id="map-info-panel" class="absolute bottom-6 left-6 right-6 md:right-auto md:w-96 bg-white/95 dark:bg-brand-panel/95 backdrop-blur-xl p-6 rounded-2xl shadow-2xl border dark:border-gray-700/80 border-gray-200 transform translate-y-[150%] transition-transform duration-500 z-30">
+                    <button onclick="App.map.closeInfo()" class="absolute top-4 right-4 text-gray-400 hover:text-red-500 p-1 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                        <i class="ph-bold ph-x text-lg"></i>
+                    </button>
+                    <span id="map-info-tag" class="text-[10px] font-bold uppercase px-2.5 py-1 rounded-md bg-brand-primary text-white mb-2 inline-block shadow-sm">Localité</span>
+                    <h3 id="map-info-title" class="font-bold text-lg dark:text-white text-gray-900 leading-tight mb-2">Titre</h3>
+                    <p id="map-info-desc" class="text-xs md:text-sm dark:text-gray-300 text-gray-600 mb-5 leading-relaxed">Description...</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-6">
+            <div class="glass-panel rounded-3xl p-8 md:p-12 relative overflow-hidden bg-gradient-to-br from-brand-panel via-blue-950/40 to-brand-primary/10 shadow-xl border dark:border-gray-800 border-gray-200">
+                <div class="relative z-10 text-center max-w-2xl mx-auto">
+                    <div class="w-16 h-16 bg-brand-primary text-white rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-blue-500/30">
+                        <i class="ph-fill ph-envelope-open text-3xl"></i>
+                    </div>
+                    <h2 data-i18n="nl_title" class="font-heading text-3xl md:text-4xl font-bold mb-3 dark:text-white text-gray-900">L'essentiel du Kivu, chaque matin.</h2>
+                    <p data-i18n="nl_subtitle" class="dark:text-gray-300 text-gray-600 mb-8 text-sm md:text-base leading-relaxed">Abonnez-vous à la newsletter "Matinée Kivu" pour recevoir directement notre sélection des faits marquants.</p>
+                    
+                    <form id="newsletter-form" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" onsubmit="App.utils.handleNewsletter(event)">
+                        <input type="email" id="nl-email" required placeholder="Votre adresse email..." class="flex-1 px-5 py-3.5 rounded-2xl bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 focus:ring-2 focus:ring-brand-primary outline-none dark:text-white text-gray-900 shadow-inner text-sm transition-all">
+                        <button type="submit" data-i18n="nl_btn" class="bg-brand-primary hover:bg-blue-700 text-white font-bold py-3.5 px-7 rounded-2xl transition-all shadow-lg shadow-blue-500/25 flex items-center justify-center gap-2 whitespace-nowrap transform active:scale-95">
+                            S'inscrire <i class="ph-bold ph-arrow-right"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="dark:bg-[#04060B] bg-gray-950 py-12 border-t border-gray-800 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-1 md:col-span-2">
+                    <a href="#" class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 bg-gradient-to-tr from-brand-primary to-indigo-600 rounded-lg flex items-center justify-center text-white font-heading font-bold shadow">FR</div>
+                        <span class="font-heading font-bold text-2xl tracking-wide">Full<span class="text-brand-primary">Reporter</span></span>
+                    </a>
+                    <p data-i18n="footer_mission" class="text-gray-400 text-sm mb-6 max-w-md leading-relaxed">
+                        Média 100% indépendant et certifié, informant en temps réel sur l'Est congolais.
+                    </p>
+                </div>
+                <div>
+                    <h4 data-i18n="footer_nav" class="font-bold uppercase tracking-wider mb-4 text-gray-300 text-xs">Navigation</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><a href="#hero" class="hover:text-brand-primary transition-colors">À la une</a></li>
+                        <li><a href="#en-continu" class="hover:text-brand-primary transition-colors">Actualités en continu</a></li>
+                        <li><a href="#webtv" class="hover:text-brand-primary transition-colors">Web TV & Direct</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 data-i18n="footer_legal" class="font-bold uppercase tracking-wider mb-4 text-gray-300 text-xs">Ressources</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Charte éthique</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contact Rédaction</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800/80 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500">
+                <p>&copy; 2026 FullReporter. Bukavu, RDC. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const translations = {
+            fr: {
+                breaking_badge: "Flash",
+                nav_headline: "À la une",
+                nav_continuous: "En continu",
+                nav_webtv: "Web TV",
+                nav_citizen: "Témoin Citoyen",
+                nav_factcheck: "Vérification IA",
+                nav_radar: "Carte Radar",
+                settings_title: "Paramètres",
+                theme_label: "Thème visuel",
+                theme_light: "Clair",
+                theme_dark: "Sombre",
+                font_label: "Taille de lecture",
+                bookmarks_title: "Lecture plus tard",
+                bookmarks_empty: "Aucun article sauvegardé pour le moment.",
+                hero_tag: "Grand Reportage",
+                hero_time: "Il y a 2 heures",
+                hero_trust: "Certifié IA: 98%",
+                hero_title: "Sous la surface du Lac Kivu : Le boom gazier face aux risques sismiques",
+                hero_desc: "Une enquête exclusive de 6 mois entre Goma et Bukavu révèle les enjeux colossaux, les défis sécuritaires et l'impact environnemental de l'exploitation du gaz méthane.",
+                podcast_label: "Écouter cet article en audio (Podcast)",
+                read_btn: "Lire l'enquête complète",
+                section_continuous: "En Continu",
+                section_continuous_desc: "L'actualité filtrée selon vos intérêts en temps réel.",
+                filter_all: "Tout",
+                filter_eco: "Économie",
+                filter_soc: "Société",
+                filter_sec: "Sécurité",
+                filter_citizen: "Témoignages",
+                load_more: "Charger plus d'articles",
+                citizen_badge: "Journalisme Citoyen Participatif",
+                citizen_title: "Vous êtes témoin d'un événement au Kivu ?",
+                citizen_subtitle: "Envoyez votre information vérifiée directement à notre rédaction.",
+                citizen_name: "Votre Nom ou Anonyme",
+                citizen_location: "Lieu / Ville / Quartier",
+                citizen_content: "Rapport / Description de l'événement",
+                citizen_btn: "Publier l'alerte citoyenne en direct",
+                webtv_subtitle: "Nos reportages exclusifs, documentaires et directs vidéo.",
+                webtv_live: "EN DIRECT",
+                video_playing: "Lecture",
+                video_badge: "Documentaire",
+                video_follow: "À suivre",
+                ai_badge: "Outil Anti-Intox Certifié",
+                ai_desc: "Une rumeur circule sur les réseaux ou WhatsApp ? Collez le texte ci-dessous pour l'analyser.",
+                ai_btn: "Lancer l'analyse sémantique IA",
+                ai_waiting: "En attente de données",
+                ai_waiting_sub: "Collez un texte pour obtenir un diagnostic instantané.",
+                ai_analyzing: "Croisement des sources de terrain...",
+                ai_another: "Analyser un autre texte",
+                radar_title: "Radar Info: Kivu & Région",
+                radar_subtitle: "Survolez et cliquez sur les points chauds pour consulter les rapports.",
+                nl_title: "L'essentiel du Kivu, chaque matin.",
+                nl_subtitle: "Abonnez-vous à la newsletter 'Matinée Kivu' pour recevoir nos faits marquants.",
+                nl_btn: "S'inscrire",
+                footer_mission: "Média 100% indépendant et certifié, informant en temps réel sur l'Est congolais.",
+                footer_nav: "Navigation",
+                footer_legal: "Ressources"
+            },
+            en: {
+                breaking_badge: "Breaking",
+                nav_headline: "Top Stories",
+                nav_continuous: "Live Feed",
+                nav_webtv: "Web TV",
+                nav_citizen: "Citizen Witness",
+                nav_factcheck: "AI Fact-Check",
+                nav_radar: "Radar Map",
+                settings_title: "Settings",
+                theme_label: "Visual Theme",
+                theme_light: "Light",
+                theme_dark: "Dark",
+                font_label: "Font Size",
+                bookmarks_title: "Reading List",
+                bookmarks_empty: "No saved articles yet.",
+                hero_tag: "Special Report",
+                hero_time: "2 hours ago",
+                hero_trust: "AI Verified: 98%",
+                hero_title: "Beneath Lake Kivu's Surface: The Methane Boom vs. Seismic Risks",
+                hero_desc: "An exclusive 6-month investigation between Goma and Bukavu reveals colossal stakes, security challenges, and environmental impacts.",
+                podcast_label: "Listen to article audio podcast",
+                read_btn: "Read full report",
+                section_continuous: "Live Feed",
+                section_continuous_desc: "Real-time news filtered by your interests.",
+                filter_all: "All",
+                filter_eco: "Economy",
+                filter_soc: "Society",
+                filter_sec: "Security",
+                filter_citizen: "Citizen Reports",
+                load_more: "Load more articles",
+                citizen_badge: "Participatory Citizen Journalism",
+                citizen_title: "Witnessing an event in Kivu?",
+                citizen_subtitle: "Send your verified report directly to our editorial team.",
+                citizen_name: "Your Name or Anonymous",
+                citizen_location: "Location / City / District",
+                citizen_content: "Report / Event Description",
+                citizen_btn: "Publish Live Citizen Alert",
+                webtv_subtitle: "Exclusive reports, documentaries and live video streams.",
+                webtv_live: "LIVE",
+                video_playing: "Playing",
+                video_badge: "Documentary",
+                video_follow: "Up Next",
+                ai_badge: "Certified Anti-Fake Tool",
+                ai_desc: "Spotted a rumor on social media or WhatsApp? Paste the text below for instant AI analysis.",
+                ai_btn: "Run AI Semantic Analysis",
+                ai_waiting: "Awaiting Data",
+                ai_waiting_sub: "Paste text to get an instant diagnosis.",
+                ai_analyzing: "Cross-referencing field sources...",
+                ai_another: "Analyze another text",
+                radar_title: "Info Radar: Kivu & Region",
+                radar_subtitle: "Click hotspots on the map to consult live geo-localized reports.",
+                nl_title: "The Kivu Essential, Every Morning.",
+                nl_subtitle: "Subscribe to the 'Matinée Kivu' newsletter for our daily highlights.",
+                nl_btn: "Subscribe",
+                footer_mission: "100% independent certified media reporting in real time on Eastern DRC.",
+                footer_nav: "Navigation",
+                footer_legal: "Resources"
+            },
+            ln: {
+                breaking_badge: "Sango",
+                nav_headline: "Makambo ya sika",
+                nav_continuous: "Na molungango",
+                nav_webtv: "Web TV",
+                nav_citizen: "Motatoli ya mboka",
+                nav_factcheck: "Boyebi ya AI",
+                nav_radar: "Karte ya Radar",
+                settings_title: "Boni",
+                theme_label: "Mbonge ya elilingi",
+                theme_light: "Pɛtɛtɛ",
+                theme_dark: "Mwindu",
+                font_label: "Monene ya botangi",
+                bookmarks_title: "Kotika na sima",
+                bookmarks_empty: "Masolo te ezwami na kobomba.",
+                hero_tag: "Lisolo ya ntina",
+                hero_time: "Eleki ngonga mibale",
+                hero_trust: "Etalami na AI: 98%",
+                hero_title: "Na nsé ya L Kivu: Boyokani ya gaz mpe likama ya mabanga",
+                hero_desc: "Bolukiluki ya sika kati na Goma mpe Bukavu ezali komonisa makambo minene ya bozwi mpe libateli.",
+                podcast_label: "Boyoka lisolo oyo na monoko (Podcast)",
+                read_btn: "Tanga lisolo mobimba",
+                section_continuous: "Na Molungango",
+                section_continuous_desc: "Nsango ya sika kolanda Bolingo na yo.",
+                filter_all: "Nionso",
+                filter_eco: "Bozwi",
+                filter_soc: "Bato",
+                filter_sec: "Libateli",
+                filter_citizen: "Ba nzenzenze",
+                load_more: "Kotika masolo mosusu",
+                citizen_badge: "Sango ya bana mboka",
+                citizen_title: "Ozali motatoli ya likambo moko na Kivu?",
+                citizen_subtitle: "Tumola nsango na yo ya solo na ndako ya sango.",
+                citizen_name: "Kombo na yo to Kombo te",
+                citizen_location: "Esika / Engumba",
+                citizen_content: "Ndimbola ya likambo",
+                citizen_btn: "Bimisa sango ya motatoli na molungango",
+                webtv_subtitle: "Bakaniseli mpe bavidio ya sikoyo.",
+                webtv_live: "NA MOLUNGANGO",
+                video_playing: "Koyoka",
+                video_badge: "Lisolo",
+                video_follow: "Oyo elandi",
+                ai_badge: "Ebakisi ya solo ya AI",
+                ai_desc: "Nsango ya lokuta ezali na WhatsApp? Tula awa mpo na koyeba solo.",
+                ai_btn: "Banda boyebi ya AI",
+                ai_waiting: "Kozela sango",
+                ai_waiting_sub: "Tula makomi awa mpo na koyeba.",
+                ai_analyzing: "Koluka bosolo na mabele...",
+                ai_another: "Kokanisa lisolo mosusu",
+                radar_title: "Radar ya Sango: Kivu",
+                radar_subtitle: "Finina na karte mpo na koyeba sango ya bisika.",
+                nl_title: "Sango ya Kivu ntango ntɔngɔ.",
+                nl_subtitle: "Koma na mukanda ya ntɔngɔ mpo na kozwa sango.",
+                nl_btn: "Koma",
+                footer_mission: "Média ya sika ya solo mpenza na Est ya RDC.",
+                footer_nav: "Nzela",
+                footer_legal: "Biloko"
+            },
+            sw: {
+                breaking_badge: "Habari",
+                nav_headline: "Habari kuu",
+                nav_continuous: "Moja kwa moja",
+                nav_webtv: "Web TV",
+                nav_citizen: "Mwananchi Shahidi",
+                nav_factcheck: "Uhakiki wa AI",
+                nav_radar: "Ramani ya Kivu",
+                settings_title: "Mipangilio",
+                theme_label: "Mandhari",
+                theme_light: "Nyeupe",
+                theme_dark: "Giza",
+                font_label: "Ukubwa wa Maandishi",
+                bookmarks_title: "Zilizohifadhiwa",
+                bookmarks_empty: "Hakuna habari zilizohifadhiwa bado.",
+                hero_tag: "Ripoti Maalum",
+                hero_time: "Saa 2 zilizopita",
+                hero_trust: "Imethibitishwa na AI: 98%",
+                hero_title: "Chini ya Ziwa Kivu: Biashara ya Gesi na Hatari za Matetemeko",
+                hero_desc: "Uchunguzi maalum kati ya Goma na Bukavu unaonyesha changamoto za kiusalama na kimazingira.",
+                podcast_label: "Sikiliza makala hii kwa sauti (Podcast)",
+                read_btn: "Soma ripoti kamili",
+                section_continuous: "Matangazo ya Moja kwa Moja",
+                section_continuous_desc: "Habari mpya kwa wakati halisi.",
+                filter_all: "Zote",
+                filter_eco: "Uchumi",
+                filter_soc: "Jamii",
+                filter_sec: "Usalama",
+                filter_citizen: "Ripoti za Wananchi",
+                load_more: "Pakia habari zaidi",
+                citizen_badge: "Uandishi wa Habari wa Wananchi",
+                citizen_title: "Umeshuhudia tukio huko Kivu?",
+                citizen_subtitle: "Tuma ripoti yako ya kweli moja kwa moja kwa wahariri wetu.",
+                citizen_name: "Jina Lako au Bila Jina",
+                citizen_location: "Eneo / Mji / Mtaa",
+                citizen_content: "Maelezo ya tukio",
+                citizen_btn: "Chapisha Taarifa ya Wananchi Sasa",
+                webtv_subtitle: "Ripoti za kipekee na video za moja kwa moja.",
+                webtv_live: "LIVE",
+                video_playing: "Inacheza",
+                video_badge: "Makala",
+                video_follow: "Inayofuata",
+                ai_badge: "Kifaa cha Kupinga Uongo",
+                ai_desc: "Umesikia uvumi kwenye mtandao? Bandika maandishi hapa ili AI iyachambue.",
+                ai_btn: "Anzisha Uchambuzi wa AI",
+                ai_waiting: "Inasubiri Data",
+                ai_waiting_sub: "Bandika maandishi ili kupata uchunguzi wa haraka.",
+                ai_analyzing: "Inachunguza vyanzo vya chini...",
+                ai_another: "Chunguza maandishi mengine",
+                radar_title: "Radar ya Habari: Kivu",
+                radar_subtitle: "Bonyeza kwenye ramani ili kuona taarifa za maeneo.",
+                nl_title: "Habari Muhimu za Kivu Kila Asubuhi.",
+                nl_subtitle: "Jiandikishe kupokea taarifa zetu za kila siku.",
+                nl_btn: "Jiandikishe",
+                footer_mission: "Vyombo vya habari huru na thabiti vya Mashariki mwa DRC.",
+                footer_nav: "Urambazaji",
+                footer_legal: "Rasilimali"
+            },
+            lu: {
+                breaking_badge: "Nsango",
+                nav_headline: "Bualu bua kale",
+                nav_continuous: "Bidi bienzeka",
+                nav_webtv: "Web TV",
+                nav_citizen: "Muntu wa matshi",
+                nav_factcheck: "Diakalakata dia AI",
+                nav_radar: "Mapu ya Kivu",
+                settings_title: "Bifukulu",
+                theme_label: "Tshilele",
+                theme_light: "Mwele",
+                theme_dark: "Munya",
+                font_label: "Bunene",
+                bookmarks_title: "Bifunda",
+                bookmarks_empty: "Kakuena malu maminine to.",
+                hero_tag: "Lelu",
+                hero_time: "Minite mibidi",
+                hero_trust: "Bidi bia malelela: 98%",
+                hero_title: "Pa nshi ya L Kivu: Mabenkele a gaz",
+                hero_desc: "Kukonkonona kua bantu ba Goma ne Bukavu.",
+                podcast_label: "Thelela nsango eyi mu kudiilu",
+                read_btn: "Bala malu onso",
+                section_continuous: "Bidi bienzeka",
+                section_continuous_desc: "Nsango ya lelu.",
+                filter_all: "Bionso",
+                filter_eco: "Biuma",
+                filter_soc: "Bantu",
+                filter_sec: "Bupole",
+                filter_citizen: "Bana ba bwanga",
+                load_more: "Kumbusha mikuabu",
+                citizen_badge: "Nsango ya bana ba mboka",
+                citizen_title: "Udi mumone bualu mu Kivu?",
+                citizen_subtitle: "Tuma nsango yebe ku mukanda wa bena nsango.",
+                citizen_name: "Dijina diebe",
+                citizen_location: "Musoko",
+                citizen_content: "Tshilele",
+                citizen_btn: "Amuisha nsango",
+                webtv_subtitle: "Mvidio ya pa kale",
+                webtv_live: "LUGENDA",
+                video_playing: "Udi uteka",
+                video_badge: "Filme",
+                video_follow: "Biambilu",
+                ai_badge: "AI ya malelela",
+                ai_desc: "Nsango ya dishima? Tula apa.",
+                ai_btn: "Banga diakonkonona",
+                ai_waiting: "Kitelela",
+                ai_waiting_sub: "Tula malu",
+                ai_analyzing: "Kukonkonona...",
+                ai_another: "Kukonkonona mukuabu",
+                radar_title: "Radar ya Kivu",
+                radar_subtitle: "Kanda pa mapu",
+                nl_title: "Nsango ya Kivu",
+                nl_subtitle: "Funda dîna",
+                nl_btn: "Funda",
+                footer_mission: "Média ya malelela.",
+                footer_nav: "Njila",
+                footer_legal: "Bintu"
+            },
+            kg: {
+                breaking_badge: "Nsangu",
+                nav_headline: "Mambu mampinda",
+                nav_continuous: "Na kusoba",
+                nav_webtv: "Web TV",
+                nav_citizen: "Mosi ya mbanza",
+                nav_factcheck: "Kudiba ya AI",
+                nav_radar: "Meteo ya Kivu",
+                settings_title: "Bantula",
+                theme_label: "Bantula ya meso",
+                theme_light: "Kiteki",
+                theme_dark: "Mpimpa",
+                font_label: "Kinene ya masonula",
+                bookmarks_title: "Bisika ya kuwele",
+                bookmarks_empty: "Mambu ve me tubama.",
+                hero_tag: "Nsangu ya nene",
+                hero_time: "Minute zole",
+                hero_trust: "Bikwikidisa ya AI: 98%",
+                hero_title: "Na nsi ya Maza ya Kivu: Gaz mpi mavanga",
+                hero_desc: "Bantangu ya Goma mpi Bukavu.",
+                podcast_label: "Wisa nsangu yayi",
+                read_btn: "Tanga nsangu ya mvimba",
+                section_continuous: "Na Kusoba",
+                section_continuous_desc: "Nsangu mampinda.",
+                filter_all: "Yonso",
+                filter_eco: "Lutangu",
+                filter_soc: "Bantu",
+                filter_sec: "Lutaninu",
+                filter_citizen: "Bantalu ya mbanza",
+                load_more: "Baka nsangu yankaka",
+                citizen_badge: "Nsangu ya bantu",
+                citizen_title: "Nge me mona diambu na Kivu?",
+                citizen_subtitle: "Tinda nsangu na nge ya kieleka.",
+                citizen_name: "Nkombo na nge",
+                citizen_location: "Mbanza",
+                citizen_content: "Lutangu ya diambu",
+                citizen_btn: "Baka nsangu ya nswalu",
+                webtv_subtitle: "Bavideo mpi masolo",
+                webtv_live: "NA KUSOBA",
+                video_playing: "Ke boma",
+                video_badge: "Video",
+                video_follow: "Yina ke landa",
+                ai_badge: "AI ya kieleka",
+                ai_desc: "Nsangu ya luvunu? Tula awa.",
+                ai_btn: "Banda kudiba ya AI",
+                ai_waiting: "Kuvila mambu",
+                ai_waiting_sub: "Tula mambu awa",
+                ai_analyzing: "Ke tala kieleka...",
+                ai_another: "Tala diambu yankaka",
+                radar_title: "Radar ya Kivu",
+                radar_subtitle: "Kanda na mambu",
+                nl_title: "Nsangu ya Kivu na luyantiku",
+                nl_subtitle: "Sonika nkumbu na nge",
+                nl_btn: "Sonika",
+                footer_mission: "Média ya kieleka ya Kivu.",
+                footer_nav: "Nzila",
+                footer_legal: "Mambu"
+            }
+        };
+
+        const App = {
+            state: {
+                theme: 'dark',
+                fontSize: 'base',
+                language: 'fr',
+                bookmarks: [],
+                currentNewsFilter: 'all',
+                isPlayingVideo: false,
+                videoProgress: 0,
+                videoTimer: null,
+                isPlayingPodcast: false,
+                podcastProgress: 0,
+                podcastTimer: null
+            },
+
+            data: {
+                articles: [
+                    { id: 'art-1', category: 'economie', title: "Hausse fulgurante du prix du maïs sur les marchés de Goma", excerpt: "Une pénurie liée aux difficultés d'approvisionnement sur l'axe routier nord fait flamber les prix des denrées de première nécessité.", time: "15 min", image: "https://images.unsplash.com/photo-1590483864073-4551121d5569?auto=format&fit=crop&w=800&q=80", tag: "Urgent", tagColor: "bg-brand-accent", trust: 95 },
+                    { id: 'art-2', category: 'societe', title: "Rentrée scolaire : défis logistiques dans les zones rurales du Sud-Kivu", excerpt: "Les enseignants manquent de matériel didactique à l'approche de la rentrée, malgré les promesses des autorités provinciales.", time: "42 min", image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80", tag: "Éducation", tagColor: "bg-blue-600", trust: 100 },
+                    { id: 'art-3', category: 'securite', title: "Nouvelles patrouilles conjointes lacustres annoncées sur le lac Tanganyika", excerpt: "Pour lutter contre la contrebande, les forces navales renforcent leur présence le long de la frontière maritime.", time: "2 heures", image: "https://images.unsplash.com/photo-1544372559-994c64b56627?auto=format&fit=crop&w=800&q=80", tag: "Frontières", tagColor: "bg-red-600", trust: 85 },
+                    { id: 'art-4', category: 'economie', title: "Les exportateurs de café saluent la nouvelle réglementation fiscale", excerpt: "Une taxe allégée pour les coopératives locales devrait booster l'exportation du café Arabica du Kivu vers l'Europe.", time: "4 heures", image: "https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=800&q=80", tag: "Agriculture", tagColor: "bg-emerald-600", trust: 90 },
+                    { id: 'art-5', category: 'societe', title: "Festival culturel à Bukavu : célébration de la diversité", excerpt: "La 4ème édition du festival des arts vivants s'ouvre ce weekend à l'Institut Français, avec des artistes de toute la sous-région.", time: "5 heures", image: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80", tag: "Culture", tagColor: "bg-purple-600", trust: 100 },
+                    { id: 'art-6', category: 'securite', title: "Réhabilitation de l'axe routier Beni-Butembo : un enjeu stratégique", excerpt: "Les travaux avancent lentement sous forte escorte, vital pour relancer l'économie du Grand Nord.", time: "Hier", image: "https://images.unsplash.com/photo-1584883582498-8e68e4c730e6?auto=format&fit=crop&w=800&q=80", tag: "Infrastructures", tagColor: "bg-amber-600", trust: 80 }
+                ],
+                videos: [
+                    { id: 'vid-1', title: "Débat: L'intégration économique régionale.", duration: "12:45", category: "Émission politique", thumb: "https://images.unsplash.com/photo-1599839619722-39751411ea63?auto=format&fit=crop&w=300&q=80" },
+                    { id: 'vid-2', title: "Reportage: Innovation Tech à Bukavu.", duration: "05:20", category: "Tech & Avenir", thumb: "https://images.unsplash.com/photo-1526976663112-00a5e5e0da00?auto=format&fit=crop&w=300&q=80" },
+                    { id: 'vid-3', title: "Enquête : La filière des minerais de transition.", duration: "24:10", category: "Investigation", thumb: "https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?auto=format&fit=crop&w=300&q=80" }
+                ],
+                mapData: {
+                    goma: { title: "Tensions Volcaniques", desc: "L'Observatoire Volcanologique signale une légère activité sismique sans danger immédiat pour la population. Surveillance accrue." },
+                    bukavu: { title: "Congrès Économique", desc: "Ouverture du forum sur le commerce transfrontalier réunissant des acteurs clés de RDC, du Rwanda et du Burundi." },
+                    beni: { title: "Opération Sécurisation", desc: "Déploiement de nouvelles unités pour sécuriser les récoltes de cacao dans la région." }
+                }
+            },
+
+            i18n: {
+                setLanguage: function(lang) {
+                    App.state.language = lang;
+                    localStorage.setItem('fr_lang', lang);
+                    document.getElementById('language-select').value = lang;
+                    
+                    const dict = translations[lang] || translations['fr'];
+                    document.querySelectorAll('[data-i18n]').forEach(el => {
+                        const key = el.getAttribute('data-i18n');
+                        if (dict[key]) {
+                            el.innerText = dict[key];
+                        }
+                    });
+                    
+                    App.utils.toast("Langue mise à jour : " + lang.toUpperCase(), "success");
+                },
+                init: function() {
+                    const saved = localStorage.getItem('fr_lang') || 'fr';
+                    this.setLanguage(saved);
+                }
+            },
+
+            audio: {
+                togglePlayPodcast: function() {
+                    const icon = document.getElementById('podcast-icon');
+                    App.state.isPlayingPodcast = !App.state.isPlayingPodcast;
+                    
+                    if(App.state.isPlayingPodcast) {
+                        icon.classList.replace('ph-play', 'ph-pause');
+                        App.audio.podcastTimer = setInterval(() => {
+                            if(App.state.podcastProgress < 100) {
+                                App.state.podcastProgress += 1;
+                                document.getElementById('podcast-progress').value = App.state.podcastProgress;
+                                const sec = Math.floor((App.state.podcastProgress / 100) * 225);
+                                const m = String(Math.floor(sec / 60)).padStart(2, '0');
+                                const s = String(sec % 60).padStart(2, '0');
+                                document.getElementById('podcast-timer').innerText = `${m}:${s}`;
+                            } else {
+                                App.audio.togglePlayPodcast();
+                            }
+                        }, 600);
+                        App.utils.toast("Lecture audio de l'article en cours...", "info");
+                    } else {
+                        icon.classList.replace('ph-pause', 'ph-play');
+                        clearInterval(App.audio.podcastTimer);
+                    }
+                },
+                seekPodcast: function(val) {
+                    App.state.podcastProgress = parseFloat(val);
+                }
+            },
+
+            citizen: {
+                submitReport: function(e) {
+                    e.preventDefault();
+                    const name = document.getElementById('citizen-name').value;
+                    const loc = document.getElementById('citizen-loc').value;
+                    const text = document.getElementById('citizen-text').value;
+
+                    const newArticle = {
+                        id: 'cit-art-' + Date.now(),
+                        category: 'citoyen',
+                        title: `[Alerte Citoyenne - ${loc}] par ${name}`,
+                        excerpt: text,
+                        time: "À l'instant",
+                        image: "https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=800&q=80",
+                        tag: "Témoin",
+                        tagColor: "bg-emerald-600",
+                        trust: 88
+                    };
+
+                    App.data.articles.unshift(newArticle);
+                    App.news.filter(App.state.currentNewsFilter);
+                    document.getElementById('citizen-form').reset();
+                    App.utils.toast("Votre alerte citoyenne a été publiée avec succès sur le flux!", "success");
+                }
+            },
+
+            utils: {
+                toast: function(message, type = 'default') {
+                    const container = document.getElementById('toast-container');
+                    const toast = document.createElement('div');
+                    
+                    let bgClass = "bg-gray-900 border-gray-700";
+                    let icon = "ph-info";
+                    let iconColor = "text-blue-400";
+                    
+                    if (type === 'success') { bgClass = "bg-emerald-950 border-emerald-800"; icon = "ph-check-circle"; iconColor = "text-emerald-400"; }
+                    if (type === 'warning') { bgClass = "bg-amber-950 border-amber-800"; icon = "ph-warning-circle"; iconColor = "text-amber-400"; }
+                    
+                    toast.className = `${bgClass} text-white px-4.5 py-3 rounded-2xl shadow-2xl border flex items-center gap-3 animate-slide-in-right transform transition-all duration-300`;
+                    toast.innerHTML = `<i class="ph-fill ${icon} ${iconColor} text-xl"></i> <span class="text-xs md:text-sm font-medium">${message}</span>`;
+                    
+                    container.appendChild(toast);
+                    setTimeout(() => {
+                        toast.classList.remove('animate-slide-in-right');
+                        toast.classList.add('animate-fade-out');
+                        setTimeout(() => toast.remove(), 300);
+                    }, 3500);
+                },
+                share: function(url) {
+                    navigator.clipboard.writeText(url).then(() => {
+                        App.utils.toast("Lien copié dans le presse-papier !", "success");
+                    }).catch(err => {
+                        const tempInput = document.createElement("input");
+                        tempInput.value = url;
+                        document.body.appendChild(tempInput);
+                        tempInput.select();
+                        document.execCommand("copy");
+                        document.body.removeChild(tempInput);
+                        App.utils.toast("Lien copié !", "success");
+                    });
+                },
+                handleNewsletter: function(e) {
+                    e.preventDefault();
+                    const email = document.getElementById('nl-email').value;
+                    if(email) {
+                        App.utils.toast("Merci ! Vous êtes bien inscrit à la Matinée Kivu.", "success");
+                        document.getElementById('newsletter-form').reset();
+                    }
+                }
+            },
+
+            ui: {
+                togglePanel: function(panelId) {
+                    const panel = document.getElementById(panelId);
+                    const overlay = document.getElementById('panel-overlay');
+                    if (panel.classList.contains('translate-x-full')) {
+                        App.ui.closeAllPanels();
+                        panel.classList.remove('translate-x-full');
+                        overlay.classList.remove('hidden');
+                        setTimeout(() => overlay.classList.remove('opacity-0'), 10);
+                        if(panelId === 'bookmarks-panel') App.bookmarks.render();
+                    } else {
+                        panel.classList.add('translate-x-full');
+                        overlay.classList.add('opacity-0');
+                        setTimeout(() => overlay.classList.add('hidden'), 300);
+                    }
+                },
+                closeAllPanels: function() {
+                    document.getElementById('settings-panel').classList.add('translate-x-full');
+                    document.getElementById('bookmarks-panel').classList.add('translate-x-full');
+                    document.getElementById('panel-overlay').classList.add('opacity-0');
+                    setTimeout(() => document.getElementById('panel-overlay').classList.add('hidden'), 300);
+                },
+                toggleMobileMenu: function() {
+                    const menu = document.getElementById('mobile-menu');
+                    const icon = document.getElementById('mobile-menu-icon');
+                    if (menu.classList.contains('max-h-0')) {
+                        menu.classList.remove('max-h-0');
+                        menu.classList.add('max-h-96');
+                        icon.classList.replace('ph-list', 'ph-x');
+                    } else {
+                        menu.classList.add('max-h-0');
+                        menu.classList.remove('max-h-96');
+                        icon.classList.replace('ph-x', 'ph-list');
+                    }
+                }
+            },
+
+            theme: {
+                init: function() {
+                    const savedTheme = localStorage.getItem('fr_theme') || 'dark';
+                    const savedSize = localStorage.getItem('fr_font_size') || 'base';
+                    this.set(savedTheme);
+                    this.setFontSize(savedSize);
+                },
+                set: function(mode) {
+                    App.state.theme = mode;
+                    localStorage.setItem('fr_theme', mode);
+                    const htmlEl = document.documentElement;
+                    if (mode === 'dark') {
+                        htmlEl.classList.add('dark');
+                        document.getElementById('btn-theme-dark').classList.add('border-brand-primary', 'bg-brand-primary/10');
+                        document.getElementById('btn-theme-light').classList.remove('border-brand-primary', 'bg-brand-primary/10');
+                    } else {
+                        htmlEl.classList.remove('dark');
+                        document.getElementById('btn-theme-light').classList.add('border-brand-primary', 'bg-brand-primary/10');
+                        document.getElementById('btn-theme-dark').classList.remove('border-brand-primary', 'bg-brand-primary/10');
+                    }
+                },
+                setFontSize: function(size) {
+                    App.state.fontSize = size;
+                    localStorage.setItem('fr_font_size', size);
+                    document.querySelectorAll('.dynamic-text').forEach(el => {
+                        el.classList.remove('text-size-sm', 'text-size-base', 'text-size-lg');
+                        el.classList.add(`text-size-${size}`);
+                    });
+                    App.utils.toast("Taille de lecture mise à jour.", "info");
+                }
+            },
+
+            bookmarks: {
+                init: function() {
+                    const saved = localStorage.getItem('fr_bookmarks');
+                    if (saved) App.state.bookmarks = JSON.parse(saved);
+                    this.updateBadge();
+                },
+                toggle: function(id, btnElement) {
+                    const index = App.state.bookmarks.indexOf(id);
+                    const icon = btnElement.querySelector('i');
+                    if (index > -1) {
+                        App.state.bookmarks.splice(index, 1);
+                        icon.classList.replace('ph-fill', 'ph-bold');
+                        icon.classList.remove('text-brand-primary');
+                        App.utils.toast("Article retiré des favoris.");
+                    } else {
+                        App.state.bookmarks.push(id);
+                        icon.classList.replace('ph-bold', 'ph-fill');
+                        icon.classList.add('text-brand-primary');
+                        App.utils.toast("Article sauvegardé pour plus tard !", "success");
+                    }
+                    localStorage.setItem('fr_bookmarks', JSON.stringify(App.state.bookmarks));
+                    this.updateBadge();
+                    if(!document.getElementById('bookmarks-panel').classList.contains('translate-x-full')) {
+                        this.render();
+                    }
+                },
+                updateBadge: function() {
+                    const badge = document.getElementById('bookmark-badge');
+                    const count = App.state.bookmarks.length;
+                    badge.innerText = count;
+                    if (count > 0) badge.classList.remove('hidden');
+                    else badge.classList.add('hidden');
+                },
+                render: function() {
+                    const container = document.getElementById('bookmarks-list');
+                    if (App.state.bookmarks.length === 0) {
+                        container.innerHTML = `<div class="flex flex-col items-center justify-center h-full text-center text-gray-400 opacity-60"><i class="ph-duotone ph-bookmark-simple text-6xl mb-3"></i><p>${translations[App.state.language].bookmarks_empty}</p></div>`;
+                        return;
+                    }
+                    container.innerHTML = '<div class="space-y-3"></div>';
+                    const list = container.querySelector('div');
+                    App.state.bookmarks.forEach(id => {
+                        let article = App.data.articles.find(a => a.id === id);
+                        let title = article ? article.title : "Article sauvegardé";
+                        let img = article ? article.image : "https://images.unsplash.com/photo-1542385151-efd9000785a0?w=200";
+                        list.innerHTML += `
+                            <div class="flex gap-3 items-center bg-gray-50 dark:bg-gray-800/80 p-2.5 rounded-xl border border-gray-200 dark:border-gray-700/80 shadow-sm">
+                                <img src="${img}" class="w-16 h-16 object-cover rounded-lg">
+                                <div class="flex-1">
+                                    <h5 class="text-xs font-bold dark:text-white text-gray-900 line-clamp-2">${title}</h5>
+                                    <button onclick="App.bookmarks.toggle('${id}', this.parentElement.parentElement); this.parentElement.parentElement.remove();" class="text-[11px] text-red-500 mt-1.5 font-medium hover:underline">Retirer</button>
+                                </div>
+                            </div>
+                        `;
+                    });
+                }
+            },
+
+            news: {
+                init: function() {
+                    this.render(App.data.articles);
+                },
+                openArticle: function(id) {
+                    App.utils.toast("Ouverture de l'article en mode lecture...", "info");
+                },
+                filter: function(category) {
+                    App.state.currentNewsFilter = category;
+                    document.querySelectorAll('.filter-btn').forEach(btn => {
+                        btn.classList.remove('bg-brand-primary', 'text-white', 'shadow-lg', 'shadow-blue-500/20');
+                        btn.classList.add('dark:bg-gray-800', 'bg-gray-100', 'dark:text-gray-300', 'text-gray-700');
+                    });
+                    const activeBtn = document.querySelector(`[data-filter="${category}"]`);
+                    if(activeBtn) {
+                        activeBtn.classList.remove('dark:bg-gray-800', 'bg-gray-100', 'dark:text-gray-300', 'text-gray-700');
+                        activeBtn.classList.add('bg-brand-primary', 'text-white', 'shadow-lg', 'shadow-blue-500/20');
+                    }
+
+                    const grid = document.getElementById('news-grid');
+                    grid.style.opacity = 0;
+                    setTimeout(() => {
+                        let filtered = category === 'all' 
+                            ? App.data.articles 
+                            : App.data.articles.filter(a => a.category === category);
+                        this.render(filtered);
+                        grid.style.opacity = 1;
+                    }, 300);
+                },
+                render: function(articles) {
+                    const grid = document.getElementById('news-grid');
+                    grid.innerHTML = '';
+                    if(articles.length === 0) {
+                        grid.innerHTML = `<div class="col-span-full text-center py-10 dark:text-gray-500 text-gray-400 font-medium">Aucun article trouvé.</div>`;
+                        return;
+                    }
+                    articles.forEach(art => {
+                        const isBookmarked = App.state.bookmarks.includes(art.id);
+                        const bookmarkIcon = isBookmarked ? 'ph-fill text-brand-primary' : 'ph-bold';
+                        const html = `
+                            <article class="dark:bg-brand-panel bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-300 group cursor-pointer border dark:border-gray-800 border-gray-200 flex flex-col h-full transform hover:-translate-y-1" onclick="App.news.openArticle('${art.id}')">
+                                <div class="h-48 bg-gray-800 relative overflow-hidden shrink-0">
+                                    <img src="${art.image}" alt="${art.category}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                                    <div class="absolute top-3 left-3 ${art.tagColor} text-white text-[10px] font-bold px-2.5 py-1 rounded-md uppercase tracking-wide shadow-md">${art.tag}</div>
+                                    <div class="absolute bottom-3 right-3 bg-emerald-500/90 text-white text-xs font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow-lg backdrop-blur-md">
+                                        <i class="ph-bold ph-check"></i> Trust: ${art.trust}%
+                                    </div>
+                                    <button onclick="event.stopPropagation(); App.bookmarks.toggle('${art.id}', this)" class="absolute top-3 right-3 w-8 h-8 bg-black/60 backdrop-blur-md rounded-full flex items-center justify-center text-white hover:bg-black/90 transition-colors shadow-md">
+                                        <i class="${bookmarkIcon} ph-bookmark-simple"></i>
+                                    </button>
+                                </div>
+                                <div class="p-5 flex-1 flex flex-col">
+                                    <div class="text-gray-400 text-xs flex items-center gap-1.5 mb-2 font-medium">
+                                        <i class="ph-fill ph-clock text-brand-primary"></i> ${art.time}
+                                    </div>
+                                    <h3 class="font-bold text-lg leading-snug mb-2.5 group-hover:text-brand-primary transition-colors dark:text-white text-gray-900 line-clamp-2">${art.title}</h3>
+                                    <p class="dark:text-gray-400 text-gray-600 text-xs md:text-sm line-clamp-3 mb-4 flex-1 leading-relaxed">${art.excerpt}</p>
+                                </div>
+                            </article>
+                        `;
+                        grid.insertAdjacentHTML('beforeend', html);
+                    });
+                },
+                loadMore: function() {
+                    const btn = document.getElementById('btn-load-more');
+                    const spinner = document.getElementById('load-spinner');
+                    const span = btn.querySelector('span');
+                    btn.disabled = true;
+                    spinner.classList.remove('hidden');
+                    span.innerText = "Chargement...";
+                    setTimeout(() => {
+                        const newArticles = [
+                            { id: `art-new-1`, category: 'societe', title: "L'hôpital de Panzi inaugure une nouvelle aile pédiatrique ultramoderne", excerpt: "Une avancée majeure pour les soins maternels et infantiles dans la province du Sud-Kivu.", time: "À l'instant", image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80", tag: "Santé", tagColor: "bg-teal-600", trust: 100 },
+                            { id: `art-new-2`, category: 'economie', title: "Baisse des tarifs internet : les fournisseurs réagissent à Goma", excerpt: "Suite à l'arrivée de la fibre optique, la concurrence fait chuter les prix pour les PME.", time: "12 min", image: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80", tag: "Tech", tagColor: "bg-blue-600", trust: 90 }
+                        ];
+                        App.data.articles.push(...newArticles);
+                        App.news.filter(App.state.currentNewsFilter);
+                        btn.disabled = false;
+                        spinner.classList.add('hidden');
+                        span.innerText = translations[App.state.language].load_more;
+                        App.utils.toast("Nouveaux articles chargés avec succès", "success");
+                    }, 1500);
+                }
+            },
+
+            video: {
+                init: function() {
+                    this.renderPlaylist();
+                },
+                togglePlay: function() {
+                    const playBtn = document.getElementById('btn-play-pause').querySelector('i');
+                    const bigPlay = document.getElementById('big-play-btn');
+                    const overlay = document.getElementById('video-playing-overlay');
+                    const poster = document.getElementById('video-poster');
+                    const info = document.getElementById('video-info');
+                    
+                    App.state.isPlayingVideo = !App.state.isPlayingVideo;
+                    if (App.state.isPlayingVideo) {
+                        playBtn.classList.replace('ph-play', 'ph-pause');
+                        bigPlay.classList.add('scale-0', 'opacity-0');
+                        overlay.classList.remove('hidden');
+                        poster.style.opacity = '0.4';
+                        info.classList.add('opacity-0');
+                        App.state.videoTimer = setInterval(() => {
+                            if(App.state.videoProgress < 100) {
+                                App.state.videoProgress += 0.5;
+                                document.getElementById('video-progress').value = App.state.videoProgress;
+                                this.updateTimeDisplay();
+                            } else {
+                                this.togglePlay();
+                            }
+                        }, 500);
+                    } else {
+                        playBtn.classList.replace('ph-pause', 'ph-play');
+                        bigPlay.classList.remove('scale-0', 'opacity-0');
+                        overlay.classList.add('hidden');
+                        poster.style.opacity = '1';
+                        info.classList.remove('opacity-0');
+                        clearInterval(App.state.videoTimer);
+                    }
+                },
+                seek: function(val) {
+                    App.state.videoProgress = parseFloat(val);
+                    this.updateTimeDisplay();
+                },
+                restart: function() {
+                    App.state.videoProgress = 0;
+                    document.getElementById('video-progress').value = 0;
+                    this.updateTimeDisplay();
+                    if(!App.state.isPlayingVideo) this.togglePlay();
+                },
+                updateTimeDisplay: function() {
+                    const totalSeconds = (45 * 60) + 20;
+                    const currentSeconds = Math.floor((App.state.videoProgress / 100) * totalSeconds);
+                    const min = String(Math.floor(currentSeconds / 60)).padStart(2, '0');
+                    const sec = String(currentSeconds % 60).padStart(2, '0');
+                    document.getElementById('time-current').innerText = `${min}:${sec}`;
+                },
+                renderPlaylist: function() {
+                    const container = document.getElementById('playlist-container');
+                    container.innerHTML = '';
+                    App.data.videos.forEach(v => {
+                        container.innerHTML += `
+                            <div class="flex gap-3.5 items-center group cursor-pointer hover:bg-gray-900/80 p-2.5 rounded-xl transition-all border border-transparent hover:border-gray-800" onclick="App.utils.toast('Lecture de la vidéo...', 'info')">
+                                <div class="relative w-24 h-16 rounded-lg overflow-hidden flex-shrink-0 shadow-md">
+                                    <img src="${v.thumb}" alt="thumb" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                                    <div class="absolute bottom-1 right-1 bg-black/80 text-[10px] px-1.5 py-0.5 rounded text-white font-mono font-medium">${v.duration}</div>
+                                </div>
+                                <div>
+                                    <h5 class="text-xs md:text-sm font-bold text-gray-200 line-clamp-2 group-hover:text-brand-primary transition-colors leading-snug">${v.title}</h5>
+                                    <p class="text-[11px] text-gray-400 mt-1 font-medium">${v.category}</p>
+                                </div>
+                            </div>
+                        `;
+                    });
+                }
+            },
+
+            map: {
+                showInfo: function(location) {
+                    const data = App.data.mapData[location];
+                    if(!data) return;
+                    const panel = document.getElementById('map-info-panel');
+                    document.getElementById('map-info-tag').innerText = location.toUpperCase();
+                    document.getElementById('map-info-title').innerText = data.title;
+                    document.getElementById('map-info-desc').innerText = data.desc;
+                    panel.classList.remove('translate-y-[150%]');
+                },
+                closeInfo: function() {
+                    document.getElementById('map-info-panel').classList.add('translate-y-[150%]');
+                }
+            },
+
+            ai: {
+                verify: async function() {
+                    const inputEl = document.getElementById('ai-input');
+                    const textToVerify = inputEl.value.trim();
+                    const btnVerify = document.getElementById('btn-verify');
+                    if (!textToVerify) {
+                        App.utils.toast("Veuillez entrer un texte ou une rumeur à vérifier.", "warning");
+                        inputEl.focus();
+                        return;
+                    }
+                    document.getElementById('ai-idle').classList.add('hidden');
+                    document.getElementById('ai-result').classList.add('hidden');
+                    document.getElementById('ai-loading').classList.remove('hidden');
+                    btnVerify.disabled = true;
+
+                    setTimeout(() => {
+                        let score = textToVerify.length > 40 ? 85 : 35;
+                        let explanation = score > 50 ? "L'analyse croisée des communiqués officiels corrobore ces faits." : "Aucune source officielle ne confirme cette rumeur. Soyez prudents.";
+                        this.displayResult(score, explanation);
+                        btnVerify.disabled = false;
+                        document.getElementById('ai-loading').classList.add('hidden');
+                    }, 2500);
+                },
+                displayResult: function(score, explanation) {
+                    const resultContainer = document.getElementById('ai-result');
+                    const circle = document.getElementById('trust-circle');
+                    const text = document.getElementById('trust-text');
+                    const explanationEl = document.getElementById('trust-explanation');
+                    const titleEl = document.getElementById('trust-title');
+                    
+                    resultContainer.classList.remove('hidden');
+                    let color = score >= 50 ? "#10B981" : "#DC2626";
+                    circle.style.stroke = color;
+                    titleEl.innerText = score >= 50 ? "Information Fiable" : "Intox Probable";
+                    titleEl.style.color = color;
+                    explanationEl.innerText = explanation;
+
+                    const offset = 390 - (390 * score) / 100;
+                    circle.style.strokeDashoffset = offset;
+                    text.innerText = score + "%";
+                },
+                reset: function() {
+                    document.getElementById('ai-input').value = '';
+                    document.getElementById('ai-result').classList.add('hidden');
+                    document.getElementById('ai-idle').classList.remove('hidden');
+                }
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            App.theme.init();
+            App.i18n.init();
+            App.bookmarks.init();
+            App.news.init();
+            App.video.init();
+
+            setInterval(() => {
+                const baseRate = 2850;
+                const fluctuation = Math.floor(Math.random() * 6) - 3;
+                document.getElementById('forex-rate').innerText = baseRate + fluctuation;
+            }, 6000);
+        });
+    </script>
+</body>
+</html>
